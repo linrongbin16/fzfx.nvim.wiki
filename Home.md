@@ -1,1 +1,1 @@
-Welcome to the fzfx.nvim wiki!
+- [Why?](https://github.com/linrongbin16/fzfx.nvim/wiki/Why%3F)
