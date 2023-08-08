@@ -16,7 +16,7 @@ So it seems I'm on my own.
 
 I have done some investigation, and I found that good news are:
 
-* I can use `nvim` as a lua script interpreter, instead of writing shell script or Windows Command Prompt batch file. High-level language like lua has more accurate data types and help me get out of the dark hole of the shell escaping characters.
+* I can use `nvim` as a lua script interpreter, instead of writing shell script or Windows Command Prompt batch file. High-level language like lua have more accurate data types and help me get out of the dark hole of the shell escaping characters.
 * I can even use nvim API and dynamically load `nvim-web-devicons` plugin in the `nvim` interpreter!
 * Writing plugin with lua could help make better and stronger API signature, which potentially avoid many uncertain behaviors, and even give me more ideas on new features.
 
