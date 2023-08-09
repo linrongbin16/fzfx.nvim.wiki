@@ -25,6 +25,8 @@ When starting this plugin, I will start a socket server on `127.0.0.1`, so any l
 
 For example, when we open the popup window with `FzfxBuffers` (todo) and use `CTRL-X` to delete a buffer, we can use `--bind=ctrl-x:execute-silent(nvim -l load_buffers.lua)+reload(nvim -l print_buffers.lua)` option to let fzf refresh the current opened buffers list without closing and restarting it.
 
+> I have to thanks to [fzf-lua](https://github.com/ibhagwan/fzf-lua) and the author [ibhagwan](https://github.com/ibhagwan), this trick is from him.
+
 So the architecture looks like:
 
 ![fzfx-solution-v2](https://github.com/linrongbin16/fzfx.nvim/assets/6496887/2f199c28-1833-47cc-9f94-d39499d21ce3)
