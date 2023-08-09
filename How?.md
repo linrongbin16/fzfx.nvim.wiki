@@ -23,7 +23,7 @@ It has below benefits:
 
 When starting this plugin, I will start a socket server on `127.0.0.1`, so any lua scripts executing from fzf can connect this server and ask server (e.g. the nvim editor you're using) to do some calculation.
 
-For example, when we open the popup window with `FzfxBuffers` (todo) and use `CTRL-X` to delete a buffer, we can use `--bind=ctrl-x:execute-silent(nvim -l load_buffers.lua)+reload(nvim -l print_buffers.lua)` option to let fzf refresh the current opened buffers list without close fzf and restart it again.
+For example, when we open the popup window with `FzfxBuffers` (todo) and use `CTRL-X` to delete a buffer, we can use `--bind=ctrl-x:execute-silent(nvim -l load_buffers.lua)+reload(nvim -l print_buffers.lua)` option to let fzf refresh the current opened buffers list without closing and restarting it.
 
 So the architecture looks like:
 
