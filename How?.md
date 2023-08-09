@@ -17,7 +17,7 @@ There're two solutions for now:
 It has below benefits:
 
 1. Avoid running raw command line (e.g. `rg --column -n --no-heading -S -- {q}`), thus reduce the escaping characters.
-2. Avoid writing executable command with shell or Windows batch file.
+2. Avoid writing shell scripts or Windows batch files. I'm always getting confused by the literal command and string data types.
 
 ### Setup socket server to do calculation for lua scripts executing from fzf
 
