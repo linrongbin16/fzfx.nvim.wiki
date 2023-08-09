@@ -1,1 +1,2 @@
 - [Why?](https://github.com/linrongbin16/fzfx.nvim/wiki/Why%3F)
+- [How?](https://github.com/linrongbin16/fzfx.nvim/wiki/How%3F)
