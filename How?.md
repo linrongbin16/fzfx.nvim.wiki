@@ -27,6 +27,6 @@ For example, when we open the popup window with `FzfxBuffers` (todo) and use `CT
 
 > I have to thanks to [fzf-lua](https://github.com/ibhagwan/fzf-lua) and the author [ibhagwan](https://github.com/ibhagwan), I learned this from him.
 
-So the architecture becomes:
+So the architecture becomes to look like:
 
 ![fzfx-solution-v2](https://github.com/linrongbin16/fzfx.nvim/assets/6496887/2f199c28-1833-47cc-9f94-d39499d21ce3)
