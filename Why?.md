@@ -6,7 +6,7 @@ There're already lots of great fuzzy find plugins in VIM/Neovim community:
 
 Why am I choosing to build another one?
 
-There's actually no such big stories, the reasons are simple:
+There're no big stories, the reasons are simple:
 
 * I have used fzf for many years, and I collect some really great out-of-box configurations. I believe it can help others as well.
 * Telescope has best feature, flexibility and community, but its internal sorter (based on plenary) is not performant, even installed with fzf-native extension, it's still laggy 1~2 seconds on the big git repo that I am working on (belongs to the company I am working for), I cannot accept it. I need real power beyond VSCode, Visual Studio and IntelliJ IDEA. fzf is the most performant finder and sorter by now.
