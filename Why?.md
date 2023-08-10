@@ -9,7 +9,7 @@ Why am I choosing to build another one?
 There're no big stories, the reasons are simple:
 
 * I have used fzf for many years, and I collect some really great out-of-box configurations. I believe it can help others as well.
-* Telescope has best feature, flexibility and community, but its internal sorter (based on plenary) is not performant, even installed with fzf-native extension, it's still laggy 1~2 seconds on the big git repo that I am working on (belongs to the company I am working for), I cannot accept it. I need real power beyond VSCode, Visual Studio and IntelliJ IDEA. fzf is the most performant finder and sorter by now.
+* Telescope has best feature, flexibility and community, but its internal sorter (based on plenary) is not performant, even installed with fzf-native extension, it's still laggy 1~2 seconds on the big git repo that I am working on (belongs to the company I am working for), I cannot accept it. I need real power beyond VSCode, Visual Studio and IntelliJ IDEA. fzf is the most performant finder and sorter by now (with rg/fd/bat, it's the most powerful toolchain in global searching in my mind).
 * fzf.vim doesn't has icon and cannot dynamically passing raw rg options, while fzf-lua doesn't support Windows. I have tried to submit PR for fzf-lua to support Windows, but the code base is quite large and debugging on Windows is quite hard to me. Sorry I failed.
 
 But I didn't stop, because I love fzf and (neo)vim. I have done some investigation, and I found that good news are:
