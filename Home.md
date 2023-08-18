@@ -1,2 +1,3 @@
 - [Why?](https://github.com/linrongbin16/fzfx.nvim/wiki/Why%3F)
 - [How?](https://github.com/linrongbin16/fzfx.nvim/wiki/How%3F)
+- [A General Schema for Creating FZF Command](https://github.com/linrongbin16/fzfx.nvim/wiki/A-General-Schema-for-Creating-FZF-Command)
