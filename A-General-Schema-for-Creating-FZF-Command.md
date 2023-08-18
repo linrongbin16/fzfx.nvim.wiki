@@ -3,7 +3,7 @@ An idea comes up to my mind when I developing this plugin, there're quite simila
 A fzf command usually construct with below components:
 
 * Provider: a shell command that generate the lines list for fzf (on the left side).
-* Previewer: a shell command that consumes the selected line (on the right side).
+* Previewer: a shell command that consumes the current line and show some details (on the right side).
 * Interactive key: some keys that user press and change the behavior without exiting fzf (e.g. the (un)restricted mode in live grep).
 * Expect key: some keys that user press then exit fzf, invokes the registered callbacks function to consume the selected lines and do something. (e.g. edit the selected files, checkout selected git branch)
 * Dynamic fzf options: the `--header`, the `--header-lines` etc.
