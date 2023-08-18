@@ -6,6 +6,7 @@ A fzf command usually construct with below components:
 * Previewer: a shell command that consumes the current line and show some details (on the right side).
 * Interactive key: some keys that user press and change the behavior without exiting fzf (e.g. the (un)restricted mode in live grep).
 * Expect key: some keys that user press then exit fzf, invokes the registered callbacks function to consume the selected lines and do something. (e.g. edit the selected files, checkout selected git branch)
+* Line processor: a lua function to pre-process the line generate from Provider, this is especially useful when we prepend an icon for files.
 * Dynamic fzf options: the `--header`, the `--header-lines` etc.
 * Static fzf options.
 
