@@ -17,4 +17,4 @@ So actually I have submit a PR to try to extract an abstract layer to make the w
 
 But this work somehow will spend too much effort and re-writtens, only satisfy less than 5% users who are going to implement new fzf commands (include this plugin author, e.g. myself).
 
-Finally I implemented it in https://github.com/linrongbin16/fzfx.nvim/pull/102, if I implement all the features and powerfull, dynamical abilities in this `general` command, it will take too much effort. So I only implement the basic parts in https://github.com/linrongbin16/fzfx.nvim/pull/102. But I will continue re-writing the existing fzfx commands with it, and thus keep improving it until it becomes the one in my design.
+Finally I implemented it in [#102](https://github.com/linrongbin16/fzfx.nvim/pull/102), if I implement all the features and powerfull, dynamical abilities in this `general` command, it will take too much effort. So I only implement the basic parts in [#102](https://github.com/linrongbin16/fzfx.nvim/pull/102). But I will continue re-writing the existing fzfx commands with it, and thus keep improving it until it becomes the one in my design.
