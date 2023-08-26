@@ -15,8 +15,6 @@ So actually I have submit a PR to try to extract an abstract layer to make the w
 * Schema definition: https://github.com/linrongbin16/fzfx.nvim/pull/79/files#diff-7bb2ae499c54dd5fc61df37262ae8ae2e5408f2f5fa91b56e11f47d30244a3e0
 * New `FzfxFiles` implementation: https://github.com/linrongbin16/fzfx.nvim/pull/79/files#diff-adddeed10c4cd94dda896daeb58bed83b45f7d3d5b3d146c87d3b2287d59b40d
 
-But somehow I released that 95% of users don't care about the implementations and architectures, they need real good features and out of box, easy to configure.
+But this work somehow will spend too much effort and re-writtens, only satisfy less than 5% users who are going to implement new fzf commands (include this plugin author, e.g. myself).
 
-This work somehow will spend too much effort and re-writtens, only satisfy less than 5% users who are going to implement new fzf commands (include this plugin author, e.g. myself).
-
-So finally I think I just stop here, maybe one day I have enough time to do it.
+Finally I implemented it in https://github.com/linrongbin16/fzfx.nvim/pull/102, if I implement all the features and powerfull, dynamical abilities in this `general` command, it will take too much effort. So I only implement the basic parts in https://github.com/linrongbin16/fzfx.nvim/pull/102. But I will continue re-writing the existing fzfx commands with it, and thus keep improving it until it becomes the one in my design.
