@@ -8,11 +8,11 @@ A fzf-based plugin command usually come up with below components:
 * Expect action: an expect key that user press to exit fzf, and do something in its registered callback functions (e.g. edit the selected files, checkout selected git branch).
 * Fzf options: some other fzf options.
 
-Using this abstraction/schema/pattern, we can allow users to define any commands on their own needs.
+Using this abstraction/schema/pattern, we masked all the details of constructing fzf command and interacting across different child processes between nvim editor. Thus allow users to define any commands on their own needs.
 
 Let's defines this schema more specifically.
 
-# Provider
+## Provider
 
 A provider is usually a shell command that run and generate the lines list for fzf (e.g. things on the left side).
 (When integrating with Neovim and lua, we can allow a lua function to generate the lines list directly)
@@ -42,7 +42,7 @@ Note:
 1. The `query` parameter is the user input query content in fzf prompt.
 2. The `context` parameter contains some information that cannot be get from the inside of this plugin. For example the buffer number, window number before this plugin start. This is especially useful for searching on current buffer, such as `FzfxGCommitsB` and `FzfxGBlameB`.
 
-# Previewer
+## Previewer
 
 A previewer is a shell command that run and echo the preview content for fzf (e.g. preview content on the right side).
 
@@ -63,7 +63,7 @@ We have 3 types of previewers:
 
 Note: the `BuiltinPreviewer` are not implemented yet.
 
-# Interactions & Expect Actions
+## Interactions & Expect Actions
 
 We have 2 types of actions:
 
@@ -80,7 +80,7 @@ We also have a help message for an action, to remind user what keys he/she can p
 --- @alias Action fun(line:string[]|nil):any
 ```
 
-# Pipeline
+## Pipeline
 
 A pipeline defines the data flow: provider => switch key => previewer. The provider is the data producer, the previewer is the data consumer. And each pipeline has a unique name to identify it.
 
@@ -101,7 +101,7 @@ So a pipeline is constructed with:
 
 Note: this is only a concept, not actually used in this plugin.
 
-# User Command & Fzf Options
+## User Command & Fzf Options
 
 There're still some essential components when we create a fzf-based plugin command:
 
