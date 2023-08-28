@@ -62,3 +62,18 @@ We have 3 types of previewers:
 ```
 
 Note: the `BuiltinPreviewer` are not implemented yet.
+
+# Interactions & Expect Actions
+
+We have 2 types of actions:
+
+* Interaction: bind a key to fzf command with `--bind` option, register a lua function with `execution` option (Also see [archlinux fzf manual](https://man.archlinux.org/man/fzf.1.en) for full list of fzf options), when user press the key, execute this function without exiting fzf.
+* Expect action: bind a key to fzf command with `--bind` and `--expect` option, register a lua function in the same way, user press the expect key to exit fzf, and do something in callback functions.
+
+```lua
+--- @alias ActionKey string
+--- @alias ActionHelp string
+
+--- @alias Interaction fun(line:string?):any
+--- @alias Action fun(line:string[]|nil):any
+```
