@@ -99,7 +99,7 @@ So a pipeline is constructed with:
 --- @field help ActionHelp?
 ```
 
-Note: this is only a concept, not actually used in this plugin.
+Note: this is only a concept, not actually implemented in this plugin.
 
 ## User Command & Fzf Options
 
