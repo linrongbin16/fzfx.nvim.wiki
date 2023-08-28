@@ -1,4 +1,4 @@
-# Abstraction/Schema/Pattern
+# Schema
 
 A fzf-based plugin command usually come up with below components:
 
@@ -8,7 +8,7 @@ A fzf-based plugin command usually come up with below components:
 * Expect action: an expect key that user press to exit fzf, and do something in its registered callback functions (e.g. edit the selected files, checkout selected git branch).
 * Fzf options: some other fzf options.
 
-Using this abstraction/schema/pattern, we masked all the details of constructing fzf command and interacting across different child processes between nvim editor. Thus allow users to define any commands on their own needs.
+Using this schema/pattern/abstraction, I masked all the details of constructing fzf command and interacting across different child processes between nvim editor. Thus allow users to define any commands on their own needs.
 
 Let's defines this schema more specifically.
 
