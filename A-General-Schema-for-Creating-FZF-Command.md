@@ -17,7 +17,7 @@ Let's defines this schema more specifically.
 A provider is usually a shell command that run and generate the lines list for fzf (e.g. things on the left side).
 (When integrating with Neovim and lua, we can allow a lua function to generate the lines list directly)
 
-We can have 3 types of providers:
+We have 3 types of providers:
 
 * Plain provider: a simple command string to execute and generate the lines list for fzf.
 * Command provider: a lua function to run and generate the command string, execute it and generate the lines.
@@ -42,7 +42,23 @@ Note:
 1. The `query` parameter is the user input query content in fzf prompt.
 2. The `context` parameter contains some information that cannot be get from the inside of this plugin. For example the buffer number, window number before this plugin start. This is especially useful for searching on current buffer, such as `FzfxGCommitsB` and `FzfxGBlameB`.
 
+# Previewer
 
-But this work somehow will spend too much effort and re-writtens, only satisfy less than 5% users who are going to implement new fzf commands (include this plugin author, e.g. myself).
+A previewer is a shell command that run and echo the preview content for fzf (e.g. preview content on the right side).
 
-Finally I implemented it in [#102](https://github.com/linrongbin16/fzfx.nvim/pull/102), if I implement all the features and powerfull, dynamical abilities in this `general` command, it will take too much effort. So I only implement the basic parts in [#102](https://github.com/linrongbin16/fzfx.nvim/pull/102). But I will continue re-writing the existing fzfx commands with it, and thus keep improving it until it becomes the one in my design.
+We have 3 types of previewers:
+
+* Command previewer: a lua function that generate a shell command string to execute and echo details.
+* List previewer: a lua function that directly generate a list of strings which are the contents of preview.
+* Builtin previewer (todo): a nvim buffer & window, not implemented yet. (I think the biggest benefits can be allowing users to navigate to the buffer and edit it directly)
+
+```lua
+--- @alias CommandPreviewer fun(line:string?,context:PipelineContext?):string?
+--- @alias ListPreviewer fun(line:string?,context:PipelineContext?):string[]?
+--- @alias BuiltinPreviewer fun(line:string?,context:PipelineContext?):table?
+
+--- @alias Previewer CommandPreviewer|ListPreviewer|BuiltinPreviewer
+--- @alias PreviewerType "command"|"list"|"builtin"
+```
+
+Note: the `BuiltinPreviewer` are not implemented yet.
