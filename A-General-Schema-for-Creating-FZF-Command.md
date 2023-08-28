@@ -428,3 +428,5 @@ From the example, we can see that a group of commands needs to define below fiel
 - `actions`: expect keys, e.g. user press these keys to exit fzf and optionally do somethings in callback functions.
 - `interactions` (todo): interactive keys, e.g. user press these keys to do somethings without exiting fzf. The interactive keys binded to providers are used to switch on different data sources.
 - `fzf_opts`: other fzf options.
+
+You can also check more implementations at [config.lua](https://github.com/linrongbin16/fzfx.nvim/blob/main/lua/fzfx/config.lua).
