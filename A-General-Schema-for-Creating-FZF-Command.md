@@ -1,19 +1,47 @@
-An idea comes up to my mind when I developing this plugin, there're quite similar patterns between different fzf commands:
+# Abstraction/Schema/Pattern
 
-A fzf command usually construct with below components:
+A fzf-based plugin command usually come up with below components:
 
-* Provider: a shell command that generate the lines list for fzf (on the left side).
-* Previewer: a shell command that consumes the current line and show some details (on the right side).
-* Interactive key: some keys that user press and change the behavior without exiting fzf (e.g. the (un)restricted mode in live grep).
-* Expect key: some keys that user press then exit fzf, invokes the registered callbacks function to consume the selected lines and do something. (e.g. edit the selected files, checkout selected git branch)
-* Line processor: a lua function to pre-process the line generate from Provider, this is especially useful when we prepend an icon for files.
-* Dynamic fzf options: the `--header`, the `--header-lines` etc.
-* Static fzf options.
+* Provider: a shell command that generate the lines list for fzf (e.g. lines on the left side).
+* Previewer: a shell command that consumes the current line and show some details (e.g. preview window on the right side).
+* Interaction: an interactive key that user press and do something without exiting fzf. (for example in `FzfxLiveGrep` press `CTRL-U` to view unrestricted searching results, press `CTRL-R` to view restricted results)
+* Expect action: an expect key that user press to exit fzf, and do something in its registered callback functions (e.g. edit the selected files, checkout selected git branch).
+* Fzf options: some other fzf options.
 
-So actually I have submit a PR to try to extract an abstract layer to make the whole plugin in another way!
+Using this abstraction/schema/pattern, we can allow users to define any commands on their own needs.
 
-* Schema definition: https://github.com/linrongbin16/fzfx.nvim/pull/79/files#diff-7bb2ae499c54dd5fc61df37262ae8ae2e5408f2f5fa91b56e11f47d30244a3e0
-* New `FzfxFiles` implementation: https://github.com/linrongbin16/fzfx.nvim/pull/79/files#diff-adddeed10c4cd94dda896daeb58bed83b45f7d3d5b3d146c87d3b2287d59b40d
+Let's defines this schema more specifically.
+
+# Provider
+
+A provider is usually a shell command that run and generate the lines list for fzf (e.g. things on the left side).
+(When integrating with Neovim and lua, we can allow a lua function to generate the lines list directly)
+
+We can have 3 types of providers:
+
+* Plain provider: a simple command string to execute and generate the lines list for fzf.
+* Command provider: a lua function to run and generate the command string, execute it and generate the lines.
+* List provider: a lua function to run and directly generate the lines.
+
+```lua
+--- @class PipelineContext
+--- @field bufnr integer
+--- @field winnr integer
+--- @field tabnr integer
+
+--- @alias PlainProvider string?
+--- @alias CommandProvider fun(query:string?,context:PipelineContext?):string?
+--- @alias ListProvider fun(query:string?,context:PipelineContext?):string[]?
+
+--- @alias Provider PlainProvider|CommandProvider|ListProvider
+--- @alias ProviderType "plain"|"command"|"list"
+```
+
+Note:
+
+1. The `query` parameter is the user input query content in fzf prompt.
+2. The `context` parameter contains some information that cannot be get from the inside of this plugin. For example the buffer number, window number before this plugin start. This is especially useful for searching on current buffer, such as `FzfxGCommitsB` and `FzfxGBlameB`.
+
 
 But this work somehow will spend too much effort and re-writtens, only satisfy less than 5% users who are going to implement new fzf commands (include this plugin author, e.g. myself).
 
