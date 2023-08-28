@@ -398,16 +398,16 @@ From the example, we can see that a group of commands needs to define below fiel
 ```lua
 
 --- @class GroupConfig
---- @field commands CommandConfig[]
+--- @field commands UserCommandConfig[]
 --- @field providers table<PipelineName, ProviderConfig>
 --- @field previewers table<PipelineName, PreviewerConfig>
 --- @field actions table<ActionKey, Action>
---- @field interactions table<ActionKey, Action>?
+--- @field interactions table<ActionKey, Interaction>?
 --- @field fzf_opts FzfOpt[]
 
 --- @type GroupConfig
 {
-    --- @type CommandConfig[]
+    --- @type UserCommandConfig[]
     commands = ...,
     --- @type table<PipelineName, ProviderConfig>
     providers = ...,
