@@ -70,6 +70,8 @@ We have 2 types of actions:
 * Interaction: bind a key to fzf command with `--bind` option, register a lua function with `execution` option (Also see [archlinux fzf manual](https://man.archlinux.org/man/fzf.1.en) for full list of fzf options), when user press the key, execute this function without exiting fzf.
 * Expect action: bind a key to fzf command with `--bind` and `--expect` option, register a lua function in the same way, user press the expect key to exit fzf, and do something in callback functions.
 
+We also have a help message for an action, to remind user what keys he/she can press.
+
 ```lua
 --- @alias ActionKey string
 --- @alias ActionHelp string
@@ -77,3 +79,24 @@ We have 2 types of actions:
 --- @alias Interaction fun(line:string?):any
 --- @alias Action fun(line:string[]|nil):any
 ```
+
+# Pipeline
+
+A pipeline defines the data flow: provider => switch key => previewer. The provider is the data producer, the previewer is the data consumer. And each pipeline has a unique name to identify it.
+
+So a pipeline is constructed with:
+
+```lua
+--- @alias PipelineName string
+--
+--- @class Pipeline
+--- @field name PipelineName
+--- @field provider Provider
+--- @field provider_type ProviderType
+--- @field previewer Previewer
+--- @field previewer_type PreviewerType
+--- @field switch ActionKey?
+--- @field help ActionHelp?
+```
+
+Note: this is only a concept, not actually used in this plugin.
