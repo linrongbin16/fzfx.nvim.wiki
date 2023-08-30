@@ -128,305 +128,109 @@ There're still some essential components when we create a fzf-based plugin comma
 
 # Create Command in Plugin Setup
 
-To create a user command in plugin's setup function, we need to define the command in `users` field.
-
-Below is an example of two groups self-defined commands `FzfxFiles` and `FzfxLiveGrep`.
+To create a user command in plugin's setup function, we need to define the command in `users` field:
 
 ```lua
 require('fzfx').setup({
-    users = {
-        files = {
-            commands = {
-                -- normal
-                {
-                    name = "FzfxFiles",
-                    feed = "args",
-                    opts = {
-                        bang = true,
-                        nargs = "?",
-                        complete = "dir",
-                        desc = "Find files",
-                    },
-                    default_provider = "restricted",
-                },
-                {
-                    name = "FzfxFilesU",
-                    feed = "args",
-                    opts = {
-                        bang = true,
-                        nargs = "?",
-                        complete = "dir",
-                        desc = "Find files",
-                    },
-                    default_provider = "unrestricted",
-                },
-                -- visual
-                {
-                    name = "FzfxFilesV",
-                    feed = "visual",
-                    opts = {
-                        bang = true,
-                        range = true,
-                        desc = "Find files by visual select",
-                    },
-                    default_provider = "restricted",
-                },
-                {
-                    name = "FzfxFilesUV",
-                    feed = "visual",
-                    opts = {
-                        bang = true,
-                        range = true,
-                        desc = "Find files unrestricted by visual select",
-                    },
-                    default_provider = "unrestricted",
-                },
-                -- cword
-                {
-                    name = "FzfxFilesW",
-                    feed = "cword",
-                    opts = {
-                        bang = true,
-                        desc = "Find files by cursor word",
-                    },
-                    default_provider = "restricted",
-                },
-                {
-                    name = "FzfxFilesUW",
-                    feed = "cword",
-                    opts = {
-                        bang = true,
-                        desc = "Find files unrestricted by cursor word",
-                    },
-                    default_provider = "unrestricted",
-                },
-                -- put
-                {
-                    name = "FzfxFilesP",
-                    feed = "put",
-                    opts = {
-                        bang = true,
-                        desc = "Find files by yank text",
-                    },
-                    default_provider = "restricted",
-                },
-                {
-                    name = "FzfxFilesUP",
-                    feed = "put",
-                    opts = {
-                        bang = true,
-                        desc = "Find files unrestricted by yank text",
-                    },
-                    default_provider = "unrestricted",
-                },
-            },
-            providers = {
-                restricted = {
-                    key = "ctrl-r",
-                    provider = "fd . -tf",
-                },
-                unrestricted = {
-                    key = "ctrl-u",
-                    provider = "fd . -tf -uu",
-                },
-            },
-            previewers = {
-                restricted = {
-                    previewer = function(line)
-                        return string.format("bat --style=numbers,changes --pager=never -- %s", line)
-                    end,
-                    previewer_type = "command",
-                },
-                unrestricted = {
-                    previewer = function(line)
-                        return string.format("bat --style=numbers,changes --pager=never -- %s", line)
-                    end,
-                    previewer_type = "command",
-                },
-            },
-            actions = {
-                ["esc"] = require("fzfx.actions").nop,
-                ["enter"] = require("fzfx.actions").edit,
-                ["double-click"] = require("fzfx.actions").edit,
-            },
-            fzf_opts = {
-                "--multi",
-                "--bind=ctrl-e:toggle",
-                "--bind=ctrl-a:toggle-all"
-                function()
-                    return { "--prompt", vim.fn.fnamemodify(vim.fn.getcwd(), ":~:.") .. " > " }
-                end,
-            },
-        },
-        live_grep = {
-            commands = {
-                -- normal
-                {
-                    name = "FzfxLiveGrep",
-                    feed = "args",
-                    opts = {
-                        bang = true,
-                        nargs = "*",
-                        desc = "Live grep",
-                    },
-                    default_provider = "restricted",
-                },
-                {
-                    name = "FzfxLiveGrepU",
-                    feed = "args",
-                    opts = {
-                        bang = true,
-                        nargs = "*",
-                        desc = "Live grep unrestricted",
-                    },
-                    default_provider = "unrestricted",
-                },
-                -- visual
-                {
-                    name = "FzfxLiveGrepV",
-                    feed = "visual",
-                    opts = {
-                        bang = true,
-                        range = true,
-                        desc = "Live grep by visual select",
-                    },
-                    default_provider = "restricted",
-                },
-                {
-                    name = "FzfxLiveGrepUV",
-                    feed = "visual",
-                    opts = {
-                        bang = true,
-                        range = true,
-                        desc = "Live grep unrestricted by visual select",
-                    },
-                    default_provider = "unrestricted",
-                },
-                -- cword
-                {
-                    name = "FzfxLiveGrepW",
-                    feed = "cword",
-                    opts = {
-                        bang = true,
-                        desc = "Live grep by cursor word",
-                    },
-                    default_provider = "restricted",
-                },
-                {
-                    name = "FzfxLiveGrepUW",
-                    feed = "cword",
-                    opts = {
-                        bang = true,
-                        desc = "Live grep unrestricted by cursor word",
-                    },
-                    default_provider = "unrestricted",
-                },
-                -- put
-                {
-                    name = "FzfxLiveGrepP",
-                    feed = "put",
-                    opts = {
-                        bang = true,
-                        desc = "Live grep by yank text",
-                    },
-                    default_provider = "restricted",
-                },
-                {
-                    name = "FzfxLiveGrepUP",
-                    feed = "put",
-                    opts = {
-                        bang = true,
-                        desc = "Live grep unrestricted by yank text",
-                    },
-                    default_provider = "unrestricted",
-                },
-            },
-            providers = {
-                restricted = {
-                    key = "ctrl-r",
-                    provider = function(query)
-                        local rg_cmd = string.format('rg --column -n --no-heading --color=always -S -- %s', utils.shellescape(query))
-                        return vim.fn.executable("sleep") > 0 and ("sleep 0.1 && " .. rg_cmd) or rg_cmd
-                    end,
-                    provider_type = "command"
-                },
-                unrestricted = {
-                    key = "ctrl-u",
-                    provider = function(query)
-                        local rg_cmd = string.format('rg --column -n --no-heading --color=always -S -uu -- %s', utils.shellescape(query))
-                        return vim.fn.executable("sleep") > 0 and ("sleep 0.1 && " .. rg_cmd) or rg_cmd
-                    end,
-                    provider_type = "command"
-                },
-            },
-            previewers = {
-                restricted = {
-                    previewer = function(line)
-                        local filepath = vim.fn.split(line)[1]
-                        return string.format("bat --style=numbers,changes --pager=never -- %s", filepath)
-                    end,
-                    previewer_type = "command",
-                },
-                unrestricted = {
-                    previewer = function(line)
-                        local filepath = vim.fn.split(line)[1]
-                        return string.format("bat --style=numbers,changes --pager=never -- %s", filepath)
-                    end,
-                    previewer_type = "command",
-                },
-            },
-            actions = {
-                ["esc"] = require("fzfx.actions").nop,
-                ["enter"] = require("fzfx.actions").edit_rg,
-                ["double-click"] = require("fzfx.actions").edit_rg,
-            },
-            fzf_opts = {
-                "--multi",
-                "--bind=ctrl-e:toggle",
-                "--bind=ctrl-a:toggle-all"
-                { "--prompt", "Live Grep > " },
-                { "--delimiter", ":" },
-                { "--preview-window", "+{2}-/2" },
-            },
-        },
-    }
+  users = ...
+})
+```
+
+The `users` field can have only 1 commands group, or multiple group.
+
+## Simple User Command
+
+For example, now I want to define a very simple command `FzfxLs` (just like type `ls -l` in terminal`), I could define it like:
+
+```lua
+local ProviderTypeEnum = require("fzfx.schema").ProviderTypeEnum
+local PreviewerTypeEnum = require("fzfx.schema").PreviewerTypeEnum
+local CommandFeedEnum = require("fzfx.schema").CommandFeedEnum
+local ProviderConfig = require("fzfx.schema").ProviderConfig
+local ProviderLineTypeEnum = require("fzfx.schema").ProviderLineTypeEnum
+local PreviewerConfig = require("fzfx.schema").PreviewerConfig
+local CommandConfig = require("fzfx.schema").CommandConfig
+local InteractionConfig = require("fzfx.schema").InteractionConfig
+local GroupConfig = require("fzfx.schema").GroupConfig
+
+require('fzfx').setup({
+  users = GroupConfig:make({
+    commands = CommandConfig:make({
+      name = 'FzfxLs',
+      feed = CommandFeedEnum.ARGS, -- normal arguments, manual input from command line
+      opts = { bang = true, nargs = '?', complete = 'dir', desc = 'ls -l' },
+    }),
+    providers = ProviderConfig:make({
+      key = "omit",
+      provider = "ls -1 --color=always", -- this will print files/directories line by line
+    }),
+    previewers = PreviewerConfig:make({
+      previewer = function(line)
+        if vim.fn.filereadable(line) > 0 -- current line is a file name
+          return string.format("cat %s", line)
+        elseif vim.fn.isdirectory(line) > 0 -- current line is a directory name
+          return string.format("ls -1 --color=always -- %s", line)
+        else
+          return nil -- don't known what it is, cannot preview content
+        end
+      end,
+      previewer_type = PreviewerTypeEnum.COMMAND,
+    }),
+    interactions = {
+      go_upper = InteractionConfig:make({
+        key = "ctrl-g",  -- use CTRL-G to goto upper directory
+        interaction = function(line)
+          os.execute("cd ..")
+        end,
+        reload_after_execute = true,
+      }),
+      cd = InteractionConfig:make({
+        key = "ctrl-.",  -- use CTRL-. to cd into subdirectory
+        interaction = function(line)
+          if vim.fn.isdirectory(line) > 0 -- current line is a directory
+            os.execute(string.format("cd %s", line))
+          else
+            print("error! %s is not a valid directory to cd!", line)
+          end
+        end
+        reload_after_execute = true
+      }),
+    },
+    actions = {
+      ["esc"] = require("fzfx.actions").nop, -- press ESC to quit popup window and do nothing
+      ["enter"] = require("fzfx.actions").edit, -- press ENTER to quit popup window and run vim command:
+                                                -- `string.format('edit %s', line)`, this will open the file or directory.
+    },
+    fzf_opts = {
+      "--no-multi",
+      "--bind=ctrl-f:preview-half-page-down",
+      "--bind=ctrl-b:preview-half-page-up",
+    },
+  })
 })
 ```
 
 From the example, we can see that a group of commands needs to define below fields:
 
 ```lua
-
 --- @class GroupConfig
---- @field commands UserCommandConfig[]
---- @field providers table<PipelineName, ProviderConfig>
---- @field previewers table<PipelineName, PreviewerConfig>
+--- @field commands CommandConfig|CommandConfig[]
+--- @field providers ProviderConfig|table<PipelineName, ProviderConfig>
+--- @field previewers PreviewerConfig|table<PipelineName, PreviewerConfig>
 --- @field actions table<ActionKey, Action>
 --- @field interactions table<ActionKey, Interaction>?
 --- @field fzf_opts FzfOpt[]
-
---- @type GroupConfig
-{
-    --- @type UserCommandConfig[]
-    commands = ...,
-    --- @type table<PipelineName, ProviderConfig>
-    providers = ...,
-    --- @type table<PipelineName, PreviewerConfig>
-    previewers = ...,
-    --- @type table<ActionKey, Action>
-    actions = ...,
-    --- @type table<ActionKey, Action>?
-    interactions = ..., -- todo
-    --- @type FzfOpt[]
-    fzf_opts = ...,
-}
 ```
 
 - `commands`: user commands.
 - `providers`: data sources, e.g. shell commands like `fd . -tf` to generate a lines list for fzf on the left side.
 - `previewers`: data consumers, e.g. shell commands like `bat --style=numbers,changes` to read a line and generate preview window for fzf on the right side.
 - `actions`: expect keys, e.g. user press these keys to exit fzf and optionally do somethings in callback functions.
-- `interactions` (todo): interactive keys, e.g. user press these keys to do somethings without exiting fzf. The interactive keys binded to providers are used to switch on different data sources.
+- `interactions`: interactive keys, e.g. user press these keys to do somethings without exiting fzf. The interactive keys binded to providers are used to switch on different data sources.
 - `fzf_opts`: other fzf options.
 
-You can also check more implementations at [config.lua](https://github.com/linrongbin16/fzfx.nvim/blob/main/lua/fzfx/config.lua).
+## Read-World Commands Group Definition
+
+Actually we allow user to define multiple groups, multiple commands inside a group (just like `FzfxLiveGrep` and `FzfxFiles`), multiple data sources.
+
+Please see [config.lua](https://github.com/linrongbin16/fzfx.nvim/blob/main/lua/fzfx/config.lua).
