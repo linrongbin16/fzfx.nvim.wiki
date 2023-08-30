@@ -210,6 +210,8 @@ require('fzfx').setup({
 })
 ```
 
+## `GroupConfig`
+
 From the example, we can see that a group of commands needs to define below fields:
 
 ```lua
@@ -222,15 +224,85 @@ From the example, we can see that a group of commands needs to define below fiel
 --- @field fzf_opts FzfOpt[]
 ```
 
-- `commands`: user commands.
+- `commands`: user commands, can be either 1 `CommandConfig` or a list of `CommandConfig`.
 - `providers`: data sources, e.g. shell commands like `fd . -tf` to generate a lines list for fzf on the left side.
 - `previewers`: data consumers, e.g. shell commands like `bat --style=numbers,changes` to read a line and generate preview window for fzf on the right side.
 - `actions`: expect keys, e.g. user press these keys to exit fzf and optionally do somethings in callback functions.
 - `interactions`: interactive keys, e.g. user press these keys to do somethings without exiting fzf. The interactive keys binded to providers are used to switch on different data sources.
 - `fzf_opts`: other fzf options.
 
-## Read-World Commands Group Definition
+## `CommandConfig`
 
-Actually we allow user to define multiple groups, multiple commands inside a group (just like `FzfxLiveGrep` and `FzfxFiles`), multiple data sources.
+A command config is:
+
+```lua
+{
+  --- @type string   the user command name
+  name = ...,
+  --- @type CommandFeed   the way to pass query to user command: normal args, visual selected, cursor word, yank text.
+  feed = ...,
+  --- @type table   the options directly passing to `vim.api.nvim_create_user_command` api as the 3rd parameters.
+  opts = ...,
+  --- @type string?   the default provider (data source) when start this command, you can set it to nil if there's only 1 data source.
+  default_provider = nil,
+}
+```
+
+## `ProviderConfig`
+
+A provider config is:
+
+```lua
+{    
+  --- @type string
+  key = ...,
+  --- @type Provider
+  provider = ...,
+  --- @type ProviderType?  by default "plain"
+  provider_type = nil,
+  --- @type ProviderLineType?  by default nil, it will help prepend icons if you set it to "file"
+  line_type = nil,
+  --- @type string?   by default nil, working with `line_type='file'`, it will help split the line (especially useful when parsing rg searching result lines, e.g. format in `{filename}:{lineno}:{column}:{text}`)
+  line_delimiter = nil,
+  --- @type integer?  by default nil, working with `line_type='file'`, it will help determine which split is the filename. (especially useful when parsing rg searching result lines, e.g. set `line_pos=1` to get the filename)
+  line_pos = nil,
+}
+```
+
+## PreviewerConfig
+
+A previewer config is:
+
+```lua
+{
+  --- @type Previewer   the previewer
+  previewer = nil,
+  --- @type PreviewerType   the previewer type
+  previewer_type = nil,
+}
+```
+
+## `InteractionConfig`
+
+An interaction config is:
+
+```lua
+{
+  --- @type ActionKey   The key to bind to fzf command
+  key = ...,
+  --- @type Interaction   The lua function to run, when user press the key
+  interaction = ...,
+  --- @type boolean    If reload query after run the interaction
+  reload_after_execute = false,
+}
+```
+
+## Config Definitions
+
+Please see [schema.lua](https://github.com/linrongbin16/fzfx.nvim/blob/main/lua/fzfx/schema.lua) for complete types definitions.
+
+## Create a Read-World Commands Group
+
+Actually we allow user to define multiple groups, multiple commands inside a group and multiple data sources (just like `FzfxLiveGrep` and `FzfxFiles`).
 
 Please see [config.lua](https://github.com/linrongbin16/fzfx.nvim/blob/main/lua/fzfx/config.lua).
