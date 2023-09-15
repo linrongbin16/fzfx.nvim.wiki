@@ -6,7 +6,7 @@ https://github.com/linrongbin16/fzfx.nvim/assets/6496887/aa5ef18c-26b4-4a93-bd0c
 
 ## Lsp Symbols Navigation
 
-definitions, type definitions, references, implementations.
+Jump between definitions and references.
 
 https://github.com/linrongbin16/fzfx.nvim/assets/6496887/3933f5f3-f45b-4772-a8e1-6cf8e97ca5be
 
