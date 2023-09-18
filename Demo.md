@@ -10,3 +10,9 @@ Jump between definitions and references.
 
 https://github.com/linrongbin16/fzfx.nvim/assets/6496887/3933f5f3-f45b-4772-a8e1-6cf8e97ca5be
 
+## Git Commits
+
+Whole git repo commits or only current buffer.
+
+https://github.com/linrongbin16/fzfx.nvim/assets/6496887/5c33eef8-382e-4325-9d56-9bcf8f6bac05
+
