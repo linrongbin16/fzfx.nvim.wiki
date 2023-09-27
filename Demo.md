@@ -16,3 +16,8 @@ Whole git repo commits or only current buffer.
 
 https://github.com/linrongbin16/fzfx.nvim/assets/6496887/5c33eef8-382e-4325-9d56-9bcf8f6bac05
 
+## File Explorer
+
+Just like `ls -lh` and `ls -lha`.
+
+https://github.com/linrongbin16/fzfx.nvim/assets/6496887/a6681ba7-881d-405d-acd5-8549866a8c7b
