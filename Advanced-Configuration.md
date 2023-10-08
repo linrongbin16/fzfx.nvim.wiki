@@ -55,7 +55,7 @@ local function merge_query_options(merged, option)
 end
 
 require("fzfx").setup({
-    live_grep = {
+        live_grep = {
         commands = {
             -- normal
             {
@@ -187,74 +187,32 @@ require("fzfx").setup({
                     local content = parsed_query[1]
                     local option = parsed_query[2]
 
-                    if vim.fn.executable("rg") > 0 then
-                        if
-                            type(option) == "string"
-                            and string.len(option) > 0
-                        then
-                            -- "rg --column -n --no-heading --color=always -S %s -- %s"
-                            local args = {
-                                "rg",
-                                "--column",
-                                "-n",
-                                "--no-heading",
-                                "--color=always",
-                                "-S",
-                            }
-                            args = merge_query_options(args, option)
-                            table.insert(args, "--")
-                            table.insert(args, content)
-                            return args
-                        else
-                            -- "rg --column -n --no-heading --color=always -S -- %s"
-                            return {
-                                "rg",
-                                "--column",
-                                "-n",
-                                "--no-heading",
-                                "--color=always",
-                                "-S",
-                                "--",
-                                content,
-                            }
-                        end
+                    if type(option) == "string" and string.len(option) > 0 then
+                        -- "rg --column -n --no-heading --color=always -S %s -- %s"
+                        local args = {
+                            "rg",
+                            "--column",
+                            "-n",
+                            "--no-heading",
+                            "--color=always",
+                            "-S",
+                        }
+                        args = merge_query_options(args, option)
+                        table.insert(args, "--")
+                        table.insert(args, content)
+                        return args
                     else
-                        local grep_cmd = constants.has_gnu_grep
-                                and constants.gnu_grep
-                            or constants.grep
-                        local exclude_opt = constants.has_gnu_grep and [[.*]]
-                            or [[./.*]]
-                        if
-                            type(option) == "string"
-                            and string.len(option) > 0
-                        then
-                            -- "%s --color=always -n -H -r --exclude-dir=%s --exclude=%s %s -- %s"
-                            local args = {
-                                grep_cmd,
-                                "--color=always",
-                                "-n",
-                                "-H",
-                                "-r",
-                                "--exclude-dir=" .. exclude_opt,
-                                "--exclude=" .. exclude_opt,
-                            }
-                            args = merge_query_options(args, option)
-                            table.insert(args, "--")
-                            table.insert(args, content)
-                        else
-                            -- "%s --color=always -n -H -r --exclude-dir=%s --exclude=%s -- %s"
-                            return {
-                                grep_cmd,
-                                "--color=always",
-                                "-n",
-                                "-H",
-                                "-r",
-                                "--exclude-dir=" .. exclude_opt,
-                                "--exclude=" .. exclude_opt,
-                                "--",
-                                content,
-                            }
-                        end
+                        -- "rg --column -n --no-heading --color=always -S -- %s"
+                        return {
+                            "rg",
+                            "--column",
+                            "-n",
+                            "--no-heading",
+                            "--color=always",
+                            "-S",
+                            "--",
+                            content,
+                        }
                     end
                 end,
                 provider_type = "command_list",
@@ -272,70 +230,34 @@ require("fzfx").setup({
                     local content = parsed_query[1]
                     local option = parsed_query[2]
 
-                    if vim.fn.executable("rg") > 0 then
-                        if
-                            type(option) == "string"
-                            and string.len(option) > 0
-                        then
-                            -- "rg --column -n --no-heading --color=always -S -uu %s -- %s"
-                            local args = {
-                                "rg",
-                                "--column",
-                                "-n",
-                                "--no-heading",
-                                "--color=always",
-                                "-S",
-                                "-uu",
-                            }
-                            args = merge_query_options(args, option)
-                            table.insert(args, "--")
-                            table.insert(args, content)
-                            return args
-                        else
-                            -- "rg --column -n --no-heading --color=always -S -uu -- %s"
-                            return {
-                                "rg",
-                                "--column",
-                                "-n",
-                                "--no-heading",
-                                "--color=always",
-                                "-S",
-                                "-uu",
-                                "--",
-                                content,
-                            }
-                        end
+                    if type(option) == "string" and string.len(option) > 0 then
+                        -- "rg --column -n --no-heading --color=always -S -uu %s -- %s"
+                        local args = {
+                            "rg",
+                            "--column",
+                            "-n",
+                            "--no-heading",
+                            "--color=always",
+                            "-S",
+                            "-uu",
+                        }
+                        args = merge_query_options(args, option)
+                        table.insert(args, "--")
+                        table.insert(args, content)
+                        return args
                     else
-                        local grep_cmd = constants.has_gnu_grep
-                                and constants.gnu_grep
-                            or constants.grep
-                        if
-                            type(option) == "string"
-                            and string.len(option) > 0
-                        then
-                            -- "%s --color=always -n -H -r %s -- %s"
-                            local args = {
-                                grep_cmd,
-                                "--color=always",
-                                "-n",
-                                "-H",
-                                "-r",
-                            }
-                            args = merge_query_options(args, option)
-                            table.insert(args, "--")
-                            table.insert(args, content)
-                        else
-                            -- "%s --color=always -n -H -r -- %s"
-                            return {
-                                grep_cmd,
-                                "--color=always",
-                                "-n",
-                                "-H",
-                                "-r",
-                                "--",
-                                content,
-                            }
-                        end
+                        -- "rg --column -n --no-heading --color=always -S -uu -- %s"
+                        return {
+                            "rg",
+                            "--column",
+                            "-n",
+                            "--no-heading",
+                            "--color=always",
+                            "-S",
+                            "-uu",
+                            "--",
+                            content,
+                        }
                     end
                 end,
                 provider_type = "command_list",
