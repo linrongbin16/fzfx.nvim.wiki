@@ -2,7 +2,7 @@
 
 ## Search only on current buffer
 
-Credit: 
+Credit: [@damanis](https://github.com/damanis), see: https://github.com/linrongbin16/fzfx.nvim/issues/230#issuecomment-1751723785.
 
 ```lua
 local function file_previewer_rg(line)
