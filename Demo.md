@@ -18,6 +18,7 @@ https://github.com/linrongbin16/fzfx.nvim/assets/6496887/5c33eef8-382e-4325-9d56
 
 ## File Explorer
 
-Just like `ls -lh` and `ls -lha`.
+View directories like `ls -lh`, and navigate like `cd`.
 
-https://github.com/linrongbin16/fzfx.nvim/assets/6496887/a6681ba7-881d-405d-acd5-8549866a8c7b
+https://github.com/linrongbin16/fzfx.nvim/assets/6496887/65108eb2-632a-47c5-9f16-9ddb34f87353
+
