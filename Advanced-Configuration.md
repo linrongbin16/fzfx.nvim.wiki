@@ -178,7 +178,7 @@ require("fzfx").setup({
             fzf_opts = {
                 "--multi",
                 "--disabled",
-                { "--prompt", "Live Grep > " },
+                { "--prompt", "Live Grep Buffer > " },
                 { "--delimiter", ":" },
                 { "--preview-window", "+{2}-/2" },
             },
