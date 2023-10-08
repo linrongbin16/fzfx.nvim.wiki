@@ -1,3 +1,19 @@
+# Live Grep
+
+## Search only on current buffer
+
+Add below commands:
+
+- `FzfxLiveGrepB`
+- `FzfxLiveGrepBV` (by visual select)
+- `FzfxLiveGrepBW` (by cursor word)
+- `FzfxLiveGrepBP` (by yank text)
+
+Search command: `rg`, preview command: `bat`.
+
+Credit: [@damanis](https://github.com/damanis), see: https://github.com/linrongbin16/fzfx.nvim/issues/230#issuecomment-1751723785.
+
+```lua
 local function file_previewer_rg(line)
     local line_helpers = require("fzfx.line_helpers")
     local parsed = line_helpers.parse_grep(line)
@@ -343,3 +359,4 @@ require("fzfx").setup({
         },
     },
 })
+```
