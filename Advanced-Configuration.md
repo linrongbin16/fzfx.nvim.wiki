@@ -55,7 +55,7 @@ local function merge_query_options(merged, option)
 end
 
 require("fzfx").setup({
-        live_grep = {
+    live_grep = {
         commands = {
             -- normal
             {
@@ -296,7 +296,6 @@ require("fzfx").setup({
                             "--no-heading",
                             "--color=always",
                             "-S",
-                            "-uu",
                             "-g",
                             current_bufpath,
                         }
@@ -313,7 +312,6 @@ require("fzfx").setup({
                             "--no-heading",
                             "--color=always",
                             "-S",
-                            "-uu",
                             "-g",
                             current_bufpath,
                             "--",
