@@ -1,20 +1,30 @@
-## Live Grep
+## Grep
 
-Search `fzfx` with rg's `-g *ch.lua` option.
+* Live Grep: search `fzfx` with rg's `-g *ch.lua` option.
 
 https://github.com/linrongbin16/fzfx.nvim/assets/6496887/aa5ef18c-26b4-4a93-bd0c-bfeba6f6caf1
 
-## Lsp Symbols Navigation
+## Lsp
 
-Jump between definitions and references.
+* Symbols: jump between definitions and references.
 
 https://github.com/linrongbin16/fzfx.nvim/assets/6496887/3933f5f3-f45b-4772-a8e1-6cf8e97ca5be
 
-## Git Commits
+## Git
 
-Whole git repo commits or only current buffer.
+* Git Commits: whole git repo commits or only current buffer.
 
 https://github.com/linrongbin16/fzfx.nvim/assets/6496887/5c33eef8-382e-4325-9d56-9bcf8f6bac05
+
+## Vim
+
+* Vim Commands: search commands and preview if there's a source file location.
+
+https://github.com/linrongbin16/fzfx.nvim/assets/6496887/ed739170-3aba-4e44-9b4b-bb5263694cf8
+
+* Vim Key Maps: search key mappings and preview if there's a source file location.
+
+https://github.com/linrongbin16/fzfx.nvim/assets/6496887/1cf345a4-1d14-43cb-a387-047b811ec176
 
 ## File Explorer
 
