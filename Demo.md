@@ -1,3 +1,9 @@
+## Files & Buffers
+
+* Files: Switch between restricted and unrestricted mode, select and open files.
+
+https://github.com/linrongbin16/fzfx.nvim/assets/6496887/1b8ce1bc-3b26-4fc2-8e0c-e27d28e46385
+
 ## Grep
 
 * Live Grep: search `fzfx` with rg's `-g *ch.lua` option.
