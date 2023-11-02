@@ -22,6 +22,10 @@ https://github.com/linrongbin16/fzfx.nvim/assets/6496887/3933f5f3-f45b-4772-a8e1
 
 https://github.com/linrongbin16/fzfx.nvim/assets/6496887/5c33eef8-382e-4325-9d56-9bcf8f6bac05
 
+* Git Blame: view git logs & diffs with delta support.
+
+https://github.com/linrongbin16/fzfx.nvim/assets/6496887/2e6343a5-7a5e-4683-b57b-6d6ef4173e0e
+
 ## Vim
 
 * Vim Commands: search commands and preview if there's a source file location.
