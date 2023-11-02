@@ -2,8 +2,6 @@
 
 ## Search only on current buffer
 
-Note: this config is been merged into main branch in https://github.com/linrongbin16/fzfx.nvim/pull/327.
-
 Add below commands:
 
 - `FzfxLiveGrepB`
@@ -14,6 +12,7 @@ Add below commands:
 Search command: `rg`, preview command: `bat`.
 
 Credit: [@damanis](https://github.com/damanis), see: https://github.com/linrongbin16/fzfx.nvim/issues/230#issuecomment-1751723785.
+Note: this config is been merged into main branch in https://github.com/linrongbin16/fzfx.nvim/pull/327.
 
 ```lua
 local function file_previewer_rg(line)
