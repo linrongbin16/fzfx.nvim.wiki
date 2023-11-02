@@ -2,6 +2,8 @@
 
 ## Search only on current buffer
 
+Note: this config is been merged into main branch in https://github.com/linrongbin16/fzfx.nvim/pull/327.
+
 Add below commands:
 
 - `FzfxLiveGrepB`
