@@ -6,9 +6,9 @@ https://github.com/linrongbin16/fzfx.nvim/assets/6496887/1b8ce1bc-3b26-4fc2-8e0c
 
 ## Grep
 
-* Live Grep: search `fzfx` with rg's `-g *ch.lua` option.
+* Live Grep: search `fzfx` with rg's `-g *spec.lua` option.
 
-https://github.com/linrongbin16/fzfx.nvim/assets/6496887/aa5ef18c-26b4-4a93-bd0c-bfeba6f6caf1
+https://github.com/linrongbin16/fzfx.nvim/assets/6496887/47b03150-14e3-479a-b1af-1b2995659403
 
 ## Lsp
 
