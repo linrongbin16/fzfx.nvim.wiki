@@ -35,7 +35,7 @@ The default context contains below fields:
 
 A provider is usually a shell command that run and generate the lines for (the left side of) the fzf binary.
 
-We have below different types of providers:
+We have below types of providers:
 
 * Plain provider: a simple shell command (as a string or a string list), run and generate the lines.
 * Command provider: a lua function to run and generate the shell command (returns a string or a string list), then run it and generate the lines.
@@ -64,21 +64,27 @@ Note: the `query` parameter is the user input query in fzf prompt.
 
 ## Previewer
 
-A previewer is a shell command that run and echo the preview content for fzf (e.g. preview content on the right side).
+A previewer is usually a shell command that run and generate the preview content for (the right side of) the fzf binary.
 
-We have 3 types of previewers:
+We have below types of previewers:
 
-* Command previewer: a lua function that generate a shell command string to execute and echo details.
-* List previewer: a lua function that directly generate a list of strings which are the contents of preview.
-* Builtin previewer (todo): a nvim buffer & window, not implemented yet. (I think the biggest benefits can be allowing users to navigate to the buffer and edit it directly)
+* Command previewer: a lua function that read the current line and generate shell command as a string, then run and print the preview contents.
+* List previewer: a lua function that read the current line and directly print the preview contents.
+* Builtin previewer (todo): a nvim buffer that directly show the preview contents, not implemented yet. (I think the biggest benefits are nvim builtin highlightings and allow navigate to the buffer and edit it directly)
 
 ```lua
---- @alias CommandPreviewer fun(line:string?,context:PipelineContext?):string?
---- @alias ListPreviewer fun(line:string?,context:PipelineContext?):string[]?
---- @alias BuiltinPreviewer fun(line:string?,context:PipelineContext?):table?
-
---- @alias Previewer CommandPreviewer|ListPreviewer|BuiltinPreviewer
---- @alias PreviewerType "command"|"list"|"builtin"
+--- @alias fzfx.CommandPreviewer fun(line:string?,context:fzfx.PipelineContext?):string?
+--- @alias fzfx.ListPreviewer fun(line:string?,context:fzfx.PipelineContext?):string[]?
+--- @alias fzfx.BufferPreviewer fun(line:string?,context:fzfx.PipelineContext?):table?
+--
+--- @alias fzfx.Previewer fzfx.CommandPreviewer|fzfx.ListPreviewer|fzfx.BufferPreviewer
+--- @alias fzfx.PreviewerType "command"|"command_list"|"list"|"buffer"
+--- @enum fzfx.PreviewerTypeEnum
+local PreviewerTypeEnum = {
+  COMMAND = "command",
+  COMMAND_LIST = "command_list",
+  LIST = "list",
+}
 ```
 
 Note: the `BuiltinPreviewer` are not implemented yet.
