@@ -1,46 +1,66 @@
 # Schema
 
-A fzf-based plugin command usually come up with below components:
+A fzf-based search command usually consists of below components:
 
-* Provider: a shell command that generate the lines list for fzf (e.g. lines on the left side).
-* Previewer: a shell command that consumes the current line and show some details (e.g. preview window on the right side).
-* Interaction: an interactive key that user press and do something without exiting fzf. (for example in `FzfxLiveGrep` press `CTRL-U` to view unrestricted searching results, press `CTRL-R` to view restricted results)
-* Expect action: an expect key that user press to exit fzf, and do something in its registered callback functions (e.g. edit the selected files, checkout selected git branch).
-* Fzf options: some other fzf options.
+* **Provider**: a shell command that can generate the lines list for (the left side of) the fzf binary.
+* **Previewer**: a shell command that generate the content to preview the current line (on the left side) for (the right side of) the fzf binary.
+* **Interaction**: an interactive key that user press and do something without quit the fzf binary, e.g. the `CTRL-U`/`CTRL-R` keys in `FzfxLiveGrep` to switch on restricted/unrestricted rg searching results.
+* **Action**: a key that user press to quit fzf binary, and invoke its registered callback lua functions on selected lines, e.g. the `ENTER` keys in most of commands.
+* Fzf options: other fzf options.
 
-Using this schema/pattern/abstraction, I hide all the details of constructing fzf command and interacting across different child processes between nvim editor, provide a friendly config layer to allow users to define any commands on their own needs.
+With this pattern, I hide all the details of constructing fzf command and interacting across different child processes with nvim editor, provide a friendly config layer to allow users to define any commands on their own needs.
 
-Let's defines this schema more specifically.
+Put all above components together, I name it **Pipeline**.
 
-## Provider
+Let's defines this pattern more specifically.
 
-A provider is usually a shell command that run and generate the lines list for fzf (e.g. things on the left side).
-(When integrating with Neovim and lua, we can allow a lua function to generate the lines list directly)
+## Context
 
-We have 3 types of providers:
+A context is some data that passing to pipeline.
 
-* Plain provider: a simple command string to execute and generate the lines list for fzf.
-* Command provider: a lua function to run and generate the command string, execute it and generate the lines.
-* List provider: a lua function to run and directly generate the lines.
+For example after launching the fzf binary command, we cannot get the current buffer's `bufnr` and current window's `winnr` by nvim API, since the **current** buffer/window is actually the terminal buffer/window that running the fzf binary. So we need to create a context before actually creating the fzf binary terminal buffer/window.
+
+The default context contains below fields:
 
 ```lua
---- @class PipelineContext
+--- @class fzfx.PipelineContext
 --- @field bufnr integer
 --- @field winnr integer
 --- @field tabnr integer
 
---- @alias PlainProvider string?
---- @alias CommandProvider fun(query:string?,context:PipelineContext?):string?
---- @alias ListProvider fun(query:string?,context:PipelineContext?):string[]?
-
---- @alias Provider PlainProvider|CommandProvider|ListProvider
---- @alias ProviderType "plain"|"command"|"list"
+--- @alias fzfx.PipelineContextMaker fun():fzfx.PipelineContext
 ```
 
-Note:
+## Provider
 
-1. The `query` parameter is the user input query content in fzf prompt.
-2. The `context` parameter contains some information that cannot be get from the inside of this plugin. For example the buffer number, window number before this plugin start. This is especially useful for searching on current buffer, such as `FzfxGCommitsB` and `FzfxGBlameB`.
+A provider is usually a shell command that run and generate the lines for (the left side of) the fzf binary.
+
+We have below different types of providers:
+
+* Plain provider: a simple shell command (as a string or a string list), run and generate the lines.
+* Command provider: a lua function to run and generate the shell command (returns a string or a string list), then run it and generate the lines.
+* List provider: a lua function to run and directly generate the lines.
+
+We have below implementations:
+
+```lua
+--- @alias fzfx.PlainProvider string|string[]
+--- @alias fzfx.CommandProvider fun(query:string?,context:fzfx.PipelineContext?):string?|string[]?
+--- @alias fzfx.ListProvider fun(query:string?,context:fzfx.PipelineContext?):string[]?
+--
+--- @alias fzfx.Provider fzfx.PlainProvider|fzfx.CommandProvider|fzfx.ListProvider
+--- @alias fzfx.ProviderType "plain"|"command"|"list"|"plain_list"|"command_list"
+--- @enum fzfx.ProviderTypeEnum
+local ProviderTypeEnum = {
+  PLAIN = "plain",
+  PLAIN_LIST = "plain_list",
+  COMMAND = "command",
+  COMMAND_LIST = "command_list",
+  LIST = "list",
+}
+```
+
+Note: the `query` parameter is the user input query in fzf prompt.
 
 ## Previewer
 
