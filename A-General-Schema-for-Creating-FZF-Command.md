@@ -1,3 +1,5 @@
+## Introduction
+
 A fzf-based search command usually consists of below components:
 
 * **Provider**: a shell command that can generate the lines list for (the left side of) the fzf binary.
