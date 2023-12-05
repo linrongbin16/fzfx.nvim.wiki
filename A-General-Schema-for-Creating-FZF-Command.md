@@ -7,10 +7,11 @@ A fzf-based search command usually consists of below components:
 * **Interaction**: an interactive key that user press and do something without quit the fzf binary, e.g. the `CTRL-U`/`CTRL-R` keys in `FzfxLiveGrep` to switch on restricted/unrestricted `rg` searching results.
 * **Action**: a key that user press to quit fzf binary, and invoke its registered callback lua functions on selected lines, e.g. the `ENTER` keys in most of commands.
 * **FzfOpt**: other fzf options.
+* **OtherOpt**: other special options.
 
-With this pattern, I hide all the details of constructing fzf command and interacting across different child processes with nvim editor, provide a friendly config layer to allow users to define any commands on their own needs.
+Put all above components together, it's named **Pipeline**.
 
-Put all above components together, I name it Pipeline.
+With this pattern, all the details of constructing fzf command and interacting across different child processes with nvim editor are hidden, only a friendly config layer is provide to user and allow creating any commands on their own needs.
 
 Let's defines this pattern more specifically.
 
