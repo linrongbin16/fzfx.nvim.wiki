@@ -17,6 +17,18 @@ Let's defines this pattern more specifically.
 
 ## Context
 
-A context is some data that passing to pipeline.
+A **context** is some data that passing to pipeline.
 
-After launching the fzf binary command, there's no way to get the current buffer's bufnr and current window's winnr by nvim API, since the current buffer/window is actually the terminal that running the fzf binary, not the buffer/file you're editing. So we need to create a context before actually creating the fzf binary terminal.
+After launching the fzf binary command, there's no way to get the current buffer's `bufnr` and current window's `winnr` by nvim API, since the current buffer/window is actually the terminal that running the fzf binary, not the buffer/file you're editing.
+
+So we need to create a context before actually launching fzf binary in terminal.
+
+```lua
+--- @class fzfx.PipelineContext
+--- @field bufnr integer
+--- @field winnr integer
+--- @field tabnr integer
+--- ...
+--
+--- @alias fzfx.PipelineContextMaker fun():fzfx.PipelineContext
+```
