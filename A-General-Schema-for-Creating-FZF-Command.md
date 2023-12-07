@@ -70,10 +70,11 @@ Thus when specify the decorator in provider configs, we are actually specifying 
 
 ```lua
 --- @alias fzfx._FunctionProviderDecorator fun(line:string?,context:fzfx.PipelineContext?):string?
---- @alias fzfx.ProviderDecorator {module:string,rtp:string?}
+--- @alias fzfx.ProviderDecorator string|{module:string,rtp:string?}
 --
 -- Note: the 1st parameter `line` (in `fzfx._FunctionProviderDecorator`) is the raw generated line from providers.
 -- Note: the `module` must returns the lua table contains the lua function named `decorate`, the `rtp` is optional.
+--       you can also directly set the decorator to a string value, it's the same as using `module` without `rtp`.
 ```
 
 ## Previewer
