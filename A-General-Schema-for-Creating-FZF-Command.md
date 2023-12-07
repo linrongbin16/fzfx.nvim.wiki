@@ -3,13 +3,13 @@
 A fzf-based search command usually consists of below components:
 
 * **Provider**: a shell command that can generate the lines list for (the left side of) the fzf binary.
-  * **Provider Decorator**: a lua function that modify the generated lines. For example `FzfxFiles` will prepend filetype icons for each line generated from the plain provider `fd`/`find`.
+  * (Optional) **Provider Decorator**: a lua function that modify the generated lines. For example `FzfxFiles` will prepend filetype icons for each line generated from the plain provider `fd`/`find`.
 * **Previewer**: a shell command that generate the content to preview the current line (on the left side) for (the right side of) the fzf binary.
-  * **Previewer Label**: a label (string value on the top) for the preview window, which gives extra hint and summary info.
-* **Interaction**: an interactive key that user press and do something without quit the fzf binary, e.g. the `CTRL-U`/`CTRL-R` keys in `FzfxLiveGrep` to switch on restricted/unrestricted `rg` searching results.
+  * (Optional) **Previewer Label**: a label (string value on the top) for the preview window, which gives extra hint and summary info.
 * **Action**: a key that user press to quit fzf binary, and invoke its registered callback lua functions on selected lines, e.g. the `ENTER` keys in most of commands.
-* **Fzf Option**: other fzf options.
-* **Other Option**: other special options.
+* (Optional) **Interaction**: an interactive key that user press and do something without quit the fzf binary, e.g. the `CTRL-U`/`CTRL-R` keys in `FzfxLiveGrep` to switch on restricted/unrestricted `rg` searching results.
+* (Optional) **Fzf Option**: other fzf options.
+* (Optional) **Other Option**: other special options.
 
 Put all above components together, it's named **Pipeline**.
 
