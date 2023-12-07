@@ -94,8 +94,8 @@ In `fzfx.ProviderDecorator`:
 4. the `stdpath('config')` (default nvim config folder) is by default added to runtime path, thus all lua modules can be loaded in your nvim config.
 5. the `rtp` is optional, set this option if the lua module is in other places.
 
-> 1. Please see `provider_decorator` option in [files.lua](/lua/fzfx/cfg/files.lua) (the `FzfxFiles`).
-> 2. Please see `provider_decorator` option in [live_grep.lua](/lua/fzfx/cfg/live_grep.lua) (the `FzfxLiveGrep`).
+> 1. Please see `provider_decorator` option in [files.lua](https://github.com/linrongbin16/fzfx.nvim/blob/main/lua/fzfx/cfg/files.lua) (the `FzfxFiles`).
+> 2. Please see `provider_decorator` option in [live_grep.lua](https://github.com/linrongbin16/fzfx.nvim/blob/main/lua/fzfx/cfg/live_grep.lua) (the `FzfxLiveGrep`).
 
 ## Previewer
 
