@@ -75,14 +75,14 @@ Thus when specify the decorator in provider configs, we are actually specifying 
 -- Note: the 1st parameter `line` (in `fzfx._FunctionProviderDecorator`) is the raw generated line from providers.
 ```
 
-**Note**
+**Note-1**
 
 For `fzfx.ProviderDecorator`, please always keep in mind:
 
 1. It's running in a child process outside of the nvim editor instance
 2. No plugins are loaded, e.g. none are available.
 
-**Note**
+**Note-2**
 
 In `fzfx.ProviderDecorator`:
 
@@ -93,6 +93,9 @@ In `fzfx.ProviderDecorator`:
 3. the `builtin` is optional, with set `builtin=true`, you can simply write `module='prepend_icon_find'` instead of `module='fzfx.helper.provider_decorators.prepend_icon_find'`. The builtin package prefix will be added internally.
 4. the `stdpath('config')` (default nvim config folder) is by default added to runtime path, thus all lua modules can be loaded in your nvim config.
 5. the `rtp` is optional, set this option if the lua module is in other places.
+
+> 1. Please see `provider_decorator` option in [files.lua](/lua/fzfx/cfg/files.lua) (the `FzfxFiles`).
+> 2. Please see `provider_decorator` option in [live_grep.lua](/lua/fzfx/cfg/live_grep.lua) (the `FzfxLiveGrep`).
 
 ## Previewer
 
