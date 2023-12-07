@@ -82,8 +82,8 @@ A **previewer label** is the label (title) for the preview window.
 
 We have 2 types of previewers:
 
- * Plain previewer: a static string value which is the label for the preview window.
- * Function previewer: a lua function to run and returns the string value for the preview window.
+ * Plain label: a static string value which is the label for the preview window.
+ * Function label: a lua function to run and returns the string value for the preview window.
 
 ```lua
 --- @alias fzfx.PlainPreviewerLabel string
@@ -97,13 +97,12 @@ local PreviewerLabelTypeEnum = {
   FUNCTION = "function",
 }
 --
--- Note: the 1st parameter 'line' is the current selected line in (the left side of) the fzf binary.
+-- Note: the 1st parameter 'line' is the current selected line.
 ```
 
 ## Command Option
 
-A **command option** is directly passing to the [nvim_create_user_command(https://neovim.io/doc/user/api.html#nvim_create_user_command()
-) API and create nvim user commands.
+A **command option** is directly passing to the [nvim_create_user_command()](https://neovim.io/doc/user/api.html#nvim_create_user_command()) API and create nvim user commands.
 
 ```lua
 --- @alias fzfx.CommandOptKey "nargs"|"bang"|"complete"|"desc"|"range"
