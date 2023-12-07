@@ -66,6 +66,8 @@ Because both providers and decorators are running inside the child process outsi
 
 To invoke a lua function, you need to first expose it to the environment runtime path (e.g. `$PATH`) so lua module system could find it.
 
+Thus when specify the decorator in provider configs, we are actually specifying the lua modules, which contains the `decorate` lua function. The child process will load the lua module then run the provider decorator function for each generated line.
+
 ```lua
 --- @alias fzfx._FunctionProviderDecorator fun(line:string?,context:fzfx.PipelineContext?):string?
 --- @alias fzfx.ProviderDecorator {module:string,rtp:string?}
