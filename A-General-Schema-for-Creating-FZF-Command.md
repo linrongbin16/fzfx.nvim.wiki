@@ -73,9 +73,26 @@ Thus when specify the decorator in provider configs, we are actually specifying 
 --- @alias fzfx.ProviderDecorator string|{module:string,rtp:string?}
 --
 -- Note: the 1st parameter `line` (in `fzfx._FunctionProviderDecorator`) is the raw generated line from providers.
--- Note: the `module` must returns the lua table contains the lua function named `decorate`, the `rtp` is optional.
---       you can also directly set the decorator to a string value, it's the same as using `module` without `rtp`.
 ```
+
+**Note**
+
+For `fzfx.ProviderDecorator`, please always keep in mind:
+
+1. It's running in a child process outside of the nvim editor instance
+2. No plugins are loaded, e.g. none are available.
+
+**Note**
+
+In `fzfx.ProviderDecorator`:
+
+1. The `module` must be a lua module that contains the `decorate` lua function, and is the `fzfx._FunctionProviderDecorator` type.
+2. All the builtin provider decorators are placed in [fzfx.helper.provider_decorators](https://github.com/linrongbin16/fzfx.nvim/blob/main/lua/fzfx/helper/provider_decorators) package, for example:
+   1. [fzfx.helper.provider_decorators.prepend_icon_find](https://github.com/linrongbin16/fzfx.nvim/blob/main/lua/fzfx/helper/provider_decorators/prepend_icon_find.lua): prepend filetype icon for `fd`/`find` providers.
+   2. [fzfx.helper.provider_decorators.prepend_icon_grep](https://github.com/linrongbin16/fzfx.nvim/blob/main/lua/fzfx/helper/provider_decorators/prepend_icon_grep.lua): prepend filetype icon for `rg`/`grep` providers.
+3. the `builtin` is optional, with set `builtin=true`, you can simply write `module='prepend_icon_find'` instead of `module='fzfx.helper.provider_decorators.prepend_icon_find'`. The builtin package prefix will be added internally.
+4. the `stdpath('config')` (default nvim config folder) is by default added to runtime path, thus all lua modules can be loaded in your nvim config.
+5. the `rtp` is optional, set this option if the lua module is in other places.
 
 ## Previewer
 
