@@ -58,7 +58,7 @@ We have below types of providers:
 -- Note: the 1st parameter 'query' is the user input query in fzf prompt.
 ```
 
-## Provider Decorator
+### Provider Decorator
 
 We cannot directly use a lua function as provider decorator in current architecture.
 
@@ -97,7 +97,7 @@ We have below types of previewers:
 -- Note: the 1st parameter 'line' is the current selected line in (the left side of) the fzf binary.
 ```
 
-## Previewer Label
+### Previewer Label
 
 A **previewer label** is the label (title) for the preview window.
 
