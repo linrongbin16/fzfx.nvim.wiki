@@ -69,7 +69,7 @@ To invoke a lua function, you need to first expose it to the environment runtime
 Thus when specify the decorator in provider configs, we are actually specifying the lua modules, which contains the `decorate` lua function. The child process will load the lua module then run the provider decorator function for each generated line.
 
 ```lua
---- @alias fzfx._FunctionProviderDecorator fun(line:string?,context:fzfx.PipelineContext?):string?
+--- @alias fzfx._FunctionProviderDecorator fun(line:string?):string?
 --- @alias fzfx.ProviderDecorator string|{module:string,rtp:string?}
 --
 -- Note: the 1st parameter `line` (in `fzfx._FunctionProviderDecorator`) is the raw generated line from providers.
