@@ -71,7 +71,7 @@ To invoke a lua function, you need to first expose it to the environment runtime
 --- @alias fzfx.ProviderDecorator {module:string,rtp:string?}
 --
 -- Note: the 1st parameter `line` (in `fzfx._FunctionProviderDecorator`) is the raw generated line from providers.
--- Note: the `module` must directly returns the lua function, the `rtp` is optional
+-- Note: the `module` must returns the lua table contains the lua function named `decorate`, the `rtp` is optional.
 ```
 
 ## Previewer
