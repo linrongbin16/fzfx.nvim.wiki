@@ -60,11 +60,13 @@ We have below types of providers:
 
 ### Provider Decorator
 
-We cannot directly use a lua function as provider decorator in current architecture.
+We cannot actually run a lua function ***inside the nvim editor*** as provider decorator for now, this is the limitation of current architecture.
 
-Because both providers and decorators are running inside the child process outside of the nvim editor process instance, and all nvim plugins are been disabled, so it's not able to found the lua function.
+Because both providers and decorators are running in a child process launched by the fzf binary, which is outside of the nvim editor process (the editor you're using), and all nvim plugins are been disabled, so it's not able to found the lua function.
 
-To invoke a lua function, you need to first expose it to the environment runtime path (e.g. `$PATH`) so lua module system could find it.
+> Making RPC request for every line generated from provider, going from the child process (outside of nvim editor) to the nvim editor, invoking the decorator hook, then going back. Take performance into consideration, this will bring much complex architectural design cross the child process launched by fzf binary and the nvim editor (parent process).
+
+So, to invoke a lua function, you need to first expose it to the environment runtime path (e.g. `$PATH`) so lua module system could find it.
 
 Thus when specify the decorator in provider configs, we are actually specifying the lua modules, which contains the `decorate` lua function. The child process will load the lua module then run the provider decorator function for each generated line.
 
