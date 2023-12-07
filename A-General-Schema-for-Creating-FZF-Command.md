@@ -58,6 +58,22 @@ We have below types of providers:
 -- Note: the 1st parameter 'query' is the user input query in fzf prompt.
 ```
 
+## Provider Decorator
+
+We cannot directly use a lua function as provider decorator in current architecture.
+
+Because both providers and decorators are running inside the child process outside of the nvim editor process instance, and all nvim plugins are been disabled, so it's not able to found the lua function.
+
+To invoke a lua function, you need to first expose it to the environment runtime path (e.g. `$PATH`) so lua module system could find it.
+
+```lua
+--- @alias fzfx._FunctionProviderDecorator fun(line:string?,context:fzfx.PipelineContext?):string?
+--- @alias fzfx.ProviderDecorator {module:string,rtp:string?}
+--
+-- Note: the 1st parameter `line` (in `fzfx._FunctionProviderDecorator`) is the raw generated line from providers.
+-- Note: the `module` must directly returns the lua function, the `rtp` is optional
+```
+
 ## Previewer
 
 A **previewer** is a shell command that read current line and generate the preview contents for (the right side of) the fzf binary.
