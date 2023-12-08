@@ -72,7 +72,7 @@ Thus when specify the decorator in provider configs, we are actually specifying 
 
 ```lua
 --- @alias fzfx._FunctionProviderDecorator fun(line:string?):string?
---- @alias fzfx.ProviderDecorator string|{module:string,rtp:string?}
+--- @alias fzfx.ProviderDecorator {module:string,rtp:string?,builtin:boolean?}
 --
 -- Note: the 1st parameter `line` (in `fzfx._FunctionProviderDecorator`) is the raw generated line from providers.
 ```
