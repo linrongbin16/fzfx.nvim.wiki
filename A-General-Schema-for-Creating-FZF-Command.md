@@ -19,7 +19,7 @@ Put all above components together, it's named **Pipeline**.
 
 > [!NOTE]
 >
-> In the producer/consumer design pattern, the **Provider** is the data producer, the **Previewer** and **Action**/**Interaction** are the data consumers.
+> In producer/consumer design pattern, **Provider** is the data producer, **Previewer** and **Action**/**Interaction** are the data consumers.
 
 With this pattern, all the details of constructing fzf command and interacting across different child processes with nvim editor are hidden, only a friendly config layer is provide to user and allow creating any commands on their own needs.
 
