@@ -4,9 +4,18 @@ A fzf-based search command usually consists of below components:
 
 * **Provider**: a shell command that can generate the lines list for (the left side of) the fzf binary.
   * (Optional) **Provider Decorator**: a lua function that modify the generated lines. For example `FzfxFiles` will prepend filetype icons for each line generated from the plain provider `fd`/`find`.
+
+  > **Note:** The provider is the data producer in the producer/consumer design pattern..
+
 * **Previewer**: a shell command that generate the content to preview the current line (on the left side) for (the right side of) the fzf binary.
   * (Optional) **Previewer Label**: a label (string value on the top) for the preview window, which gives extra hint and summary info.
+
+  > **Note:** The previewer is one of the data consumers in the producer/consumer design pattern.
+
 * **Action**: a key that user press to quit fzf binary, and invoke its registered callback lua functions on selected lines, e.g. the `ENTER` keys in most of commands.
+
+  > **Note:** The action is also one of the data consumers in the producer/consumer design pattern, as long as the interaction.
+
 * (Optional) **Interaction**: an interactive key that user press and do something without quit the fzf binary, e.g. the `CTRL-U`/`CTRL-R` keys in `FzfxLiveGrep` to switch on restricted/unrestricted `rg` searching results.
 * (Optional) **Fzf Option**: other fzf options.
 * (Optional) **Other Option**: other special options.
