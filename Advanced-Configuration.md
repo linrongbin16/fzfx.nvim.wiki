@@ -26,11 +26,9 @@ require('fzfx').setup({
                     local buf_listed = vim.api.nvim_get_option_value('buflisted', { buf = buf_nr })
                     local buf_nm = vim.api.nvim_buf_get_name(buf_nr)
                     buf_nm = vim.fn.expand(buf_nm)
+                    buf_nm = vim.fn.fnamemodify(buf_nm, ":.")
                     if buf_listed then
                         if buf_nm ~= '' then
-                            buf_nm = vim.fn.substitute(buf_nm, vim.fn.getcwd(), '', 'g')
-                            buf_nm = vim.fn.substitute(buf_nm, vim.fn.expand('$HOME'), '~', 'g')
-                            buf_nm = vim.fs.basename(buf_nm)
                             buf_len = string.len(buf_nm)
                             table.insert(bufs_fn_len, buf_len)
                         end
@@ -44,10 +42,11 @@ require('fzfx').setup({
 
             popup = {
                 height = #bufs_fn_len + 3,
-                width = max_len + 3,
+                width = max_len + 4,
                 relative = 'win',
                 zindex = 51,
             }
+
             return popup
 
         end
