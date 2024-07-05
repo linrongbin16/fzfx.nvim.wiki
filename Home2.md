@@ -1,4 +1,0 @@
-- [Demo](https://github.com/linrongbin16/fzfx.nvim/wiki/Demo)
-- [Why?](https://github.com/linrongbin16/fzfx.nvim/wiki/Why%3F)
-- [How?](https://github.com/linrongbin16/fzfx.nvim/wiki/How%3F)
-- [Advanced Configuration](https://github.com/linrongbin16/fzfx.nvim/wiki/Advanced-Configuration)
